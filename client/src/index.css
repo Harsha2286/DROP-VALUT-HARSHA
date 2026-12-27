@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #04060f;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 20% -10%, rgba(124, 58, 237, 0.16), transparent 60%),
+      radial-gradient(ellipse 60% 45% at 85% 5%, rgba(6, 182, 212, 0.12), transparent 60%);
+    min-height: 100vh;
+  }
+
+  /* Custom dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070b1a;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1f2b4f;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #33457d;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-navy-900/65 backdrop-blur-xl border border-white/[0.08] rounded-2xl shadow-lg;
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300 hover:border-vault-violet/40 hover:shadow-glow;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-white
+      bg-gradient-to-r from-vault-violet via-vault-blue to-vault-cyan
+      hover:brightness-110 active:scale-[0.98] transition-all duration-200 shadow-glow disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-medium text-slate-100
+      bg-white/[0.05] border border-white/[0.12] hover:bg-white/[0.1] hover:border-white/[0.2]
+      active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-medium text-rose-300
+      bg-rose-500/10 border border-rose-500/30 hover:bg-rose-500/20 hover:border-rose-400/50
+      active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input-vault {
+    @apply w-full px-4 py-2.5 rounded-xl bg-navy-950/80 border border-white/[0.1] text-slate-100
+      placeholder:text-slate-500 focus:outline-none focus:border-vault-cyan/70 focus:ring-2 focus:ring-vault-cyan/20
+      transition-all duration-200;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-violet-300 via-blue-300 to-cyan-300 bg-clip-text text-transparent;
+  }
+}
