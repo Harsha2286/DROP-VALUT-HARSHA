@@ -65,6 +65,7 @@ export async function createShareLink(params: {
   customExpiresAt?: string | null;
   password?: string | null;
   maxDownloads?: number | null;
+  baseUrlOverride?: string;
 }): Promise<{ share: ShareLinkDTO; shareUrl: string; token: string }> {
   const supabase = getSupabaseAdmin();
 
@@ -109,7 +110,8 @@ export async function createShareLink(params: {
     throw new AppError(500, 'Failed to create share link.', 'SHARE_CREATE_FAILED');
   }
 
-  const shareUrl = `${env.publicShareBaseUrl}/s/${rawToken}`;
+  const baseUrl = (params.baseUrlOverride || env.publicShareBaseUrl).replace(/\/+$/, '');
+  const shareUrl = `${baseUrl}/s/${rawToken}`;
   const share = toShareLinkDTO({ ...inserted, files: file });
 
   return { share, shareUrl, token: rawToken };

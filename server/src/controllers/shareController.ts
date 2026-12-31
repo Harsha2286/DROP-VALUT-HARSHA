@@ -11,6 +11,12 @@ import { createShareSchema, updateShareSchema, uuidParamSchema } from '../valida
 export async function createShare(req: Request, res: Response, next: NextFunction): Promise<void> {
   try {
     const body = createShareSchema.parse(req.body);
+    const originHeader = req.get('origin');
+    const forwardedProto = req.get('x-forwarded-proto') || req.protocol;
+    const hostHeader = req.get('x-forwarded-host') || req.get('host');
+    const baseUrlOverride =
+      originHeader || (hostHeader ? `${forwardedProto}://${hostHeader}` : undefined);
+
     const result = await createShareLink({
       userId: req.user!.id,
       fileId: body.fileId,
@@ -18,6 +24,7 @@ export async function createShare(req: Request, res: Response, next: NextFunctio
       customExpiresAt: body.customExpiresAt,
       password: body.password,
       maxDownloads: body.maxDownloads,
+      baseUrlOverride,
     });
     res.status(201).json({ success: true, data: result });
   } catch (err) {
